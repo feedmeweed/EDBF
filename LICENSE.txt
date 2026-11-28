@@ -1,0 +1,118 @@
+Elite Dangerous Blackhole Fix ("EDBF") - Licence
+Version 0.1.0 - build EDBF-BUILD-RESOLUTION-1
+Copyright (c) 2026 CMDR FEEDMEWEED. All rights reserved.
+
+This licence covers the mod distributed with this file: the proxy DLL, the
+shader source in source/, the bundled edbf_disc.ini and this documentation
+("the Work"). It is a licence, not a sale. Read it before you install.
+
+By installing, copying, running or redistributing the Work you accept these
+terms. If you do not accept them, do not use the Work.
+
+
+1. ELITE DANGEROUS BELONGS TO FRONTIER
+   Elite Dangerous, Elite Dangerous: Odyssey, their names, code, artwork,
+   audio, text, ship and system data and all related intellectual property
+   are the property of Frontier Developments plc and its licensors.
+   EDBF is an unofficial fan-made modification. It is not made, endorsed,
+   sponsored, approved or supported by Frontier Developments. Nothing in
+   this licence gives you any right to Elite Dangerous or to any Frontier
+   property. All Elite Dangerous trademarks remain the property of their
+   owners.
+
+   The mod's own code and assets contain no Frontier Developments code. The
+   bundled screenshot.jpg is a capture of Elite Dangerous: it belongs to
+   Frontier Developments, it is included only to illustrate this mod, it is
+   not part of the Work described above, and section 3 grants nothing over
+   it. If you redistribute the package, do not present that image as your
+   own work and do not use it to suggest that Frontier endorses anything.
+
+
+2. EDBF BELONGS TO ITS AUTHOR
+   The Work is the property of CMDR FEEDMEWEED, and is protected by
+   copyright. All rights not expressly granted below are reserved.
+
+
+3. WHAT YOU MAY DO - FREE OF CHARGE
+   a. Install and run the Work for personal use, on any number of machines
+      you own or use.
+   b. Copy and redistribute the Work, complete and unmodified, as often as
+      you like, including through community sites, mod packs and launchers.
+   c. Share your own edbf_disc.ini settings, and your own screenshots and
+      footage of the Work in use.
+
+   No fee may be charged for the Work itself. Nobody is authorised to sell
+   it, to put it behind a paywall, to charge for access to it, or to bundle
+   it with anything that is sold. That includes a fee that only covers
+   hosting, bandwidth, media or handling.
+
+
+4. MODIFIED VERSIONS
+   You may modify the Work for your own private use. If you give a modified
+   version to anyone else, you must:
+   a. state clearly that it is modified and that the author does not support
+      it,
+   b. keep this licence with it, and
+   c. not present it as the official Work, or as supported by the author.
+
+   Section 3 applies to modified versions too.
+
+   Do not remove or alter any copyright, build or licence notice that is
+   present.
+
+
+5. NO WARRANTY
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, ACCURACY OR NON-INFRINGEMENT. THERE IS
+   NO GUARANTEE THAT IT WILL RUN, THAT IT WILL RUN CORRECTLY, THAT IT WILL
+   WORK ON YOUR HARDWARE, DRIVER OR GAME VERSION, OR THAT IT WILL KEEP
+   WORKING AFTER A GAME UPDATE. IT IS AN UNSUPPORTED, UNSIGNED MODIFICATION
+   OF A THIRD-PARTY PROGRAM.
+
+
+6. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHOR IS NOT
+   LIABLE FOR ANY DAMAGE ARISING FROM THE WORK OR ITS USE. THIS INCLUDES,
+   WITHOUT LIMITATION: LOSS OF OR CORRUPTION OF GAME SAVES, SETTINGS, SHIP,
+   CARRIER, CREDITS, ENGINEERING OR OTHER GAME PROGRESS; LOSS OF OR DAMAGE
+   TO DATA, SOFTWARE OR HARDWARE; CRASHES, STUTTER, FRAME DROPS,
+   OVERHEATING OR DRIVER FAULTS; LOSS OF ACCESS TO THE GAME OR TO ANY
+   ONLINE SERVICE; AND ACCOUNT WARNINGS, SUSPENSIONS OR BANS. THIS APPLIES
+   TO DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL AND PUNITIVE
+   DAMAGES, AND TO LOSS OF PROFIT OR GOODWILL, WHETHER IN CONTRACT, TORT
+   OR OTHERWISE, EVEN IF THE AUTHOR WAS ADVISED THAT SUCH DAMAGE WAS
+   POSSIBLE.
+
+   Some jurisdictions do not allow the exclusion of certain warranties or
+   of liability for death, personal injury, fraud or gross negligence.
+   Nothing in this licence excludes or limits liability that cannot lawfully
+   be excluded or limited. In that case this licence applies to the fullest
+   extent the law allows.
+
+
+7. YOUR RISK
+   Modifying Elite Dangerous may breach the game's End User Licence Agreement
+   or Terms of Service, and may risk account action, including in Open play.
+   The DLL is unsigned, and antivirus or SmartScreen tools may quarantine or
+   block it. You install and run the Work at your own risk, and you are
+   responsible for complying with Frontier Developments' terms and with the
+   law where you live.
+
+
+8. TERMINATION
+   This licence ends automatically if you breach any of its terms. On
+   termination you must stop using the Work and delete your own copies of
+   it. A termination binds the party that breached it. Copies that other
+   people received lawfully under section 3b are not affected by it.
+
+
+9. GENERAL
+   If any part of this licence is held to be invalid or unenforceable, that
+   part is severed and the remaining parts stay in force. This licence is
+   the entire agreement about the Work. A failure to enforce a term is not
+   a waiver of it.
+
+
+Questions, bug reports and permissions beyond this licence:
+contact CMDR FEEDMEWEED.
