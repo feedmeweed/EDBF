@@ -1,4 +1,4 @@
-Elite Dangerous Blackhole Fix 0.1.0 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.2.0 by CMDR FEEDMEWEED
 ======================================================
 
 INSTALL GUIDE
@@ -27,10 +27,7 @@ UNINSTALL
   Restore your backup DLL.
 
 COMPATIBILITY
-
-  XInput forwarding is not implemented; controllers using this DLL's XInput
-  exports will not work.
-
+  Tested with EDHM and confirmed working. 
   Compatibility with other mods is not tested. 
 
 A WORD OF CAUTION
