@@ -1,10 +1,11 @@
-Elite Dangerous Blackhole Fix 0.1.0 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.2.0 by CMDR FEEDMEWEED
 ======================================================
 
 INSTALL GUIDE
-  1. Open the games .exe file location: ...\Elite Dangerous\Products\elite-dangerous-odyssey-64\
-  2. Back up xinput9_1_0.dll. (e.g. rename it to xinput9_1_0.dll.bak)
-  3. Copy modified xinput9_1_0.dll and edbf_disc.ini.
+  1. Close the game and open its .exe location: ...\Elite Dangerous\Products\elite-dangerous-odyssey-64\
+  2. Back up xinput9_1_0.dll if present. (e.g. rename it to xinput9_1_0.dll.bak)
+  3. Copy modified xinput9_1_0.dll and, for a new installation, edbf_disc.ini.
+     Keep your existing edbf_disc.ini when upgrading to preserve your settings.
   4. Start the game and visit any black hole, such as Maia B and enjoy the views.
 
 TUNING
@@ -24,12 +25,27 @@ TUNING
   can be selected with the startup environment variable EDPROBE_JOURNAL_DIR.
 
 UNINSTALL
-  Restore your backup DLL.
+  Close the game and restore your backup DLL, or remove the mod DLL if no
+  original DLL was present.
 
 COMPATIBILITY
 
-  XInput forwarding is not implemented; controllers using this DLL's XInput
-  exports will not work.
+  Controller calls now pass through to system XInput. No original XInput DLL
+  is needed in the game folder. Keep your existing Steam Input configuration.
+  Version 0.2.0 prefers system xinput1_4.dll, with xinput1_3.dll and
+  xinput9_1_0.dll fallbacks. The limited 9.1.0 provider supports state, vibration
+  and capabilities; missing battery/keystroke functions report not supported.
+  The original Steam Controller was confirmed working on Windows with the
+  matching passthrough in TELEMETRY-2.
+
+  This 0.2.0 package also includes the stable context wrapper that restored
+  black-hole drawing in Icky's Windows test of CONTEXTPROXY-1. Diagnostic
+  telemetry and the loader-test EXE are not included; ordinary logging remains.
+
+  The log is normally %LOCALAPPDATA%\EDBF\edbf.log. Check for:
+      edbf dll loaded marker=EDBF-BUILD-0.2.0
+      XINPUT passthrough: provider=xinput1_4.dll functions=6/6 version=0.2.0
+  Provider/count can differ with fallbacks. Send the full log if input fails.
 
   Compatibility with other mods is not tested. 
 
