@@ -1,5 +1,9 @@
-Elite Dangerous Blackhole Fix 0.2.0 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.2.5 by CMDR FEEDMEWEED
 ======================================================
+
+THIS RELEASE
+  Disc cloud noise affects opacity only. The outer opacity now follows the
+  brightness fade to soften dark rims over bright stars. Existing settings work.
 
 INSTALL GUIDE
   1. Close the game and open its .exe location: ...\Elite Dangerous\Products\elite-dangerous-odyssey-64\
@@ -32,19 +36,19 @@ COMPATIBILITY
 
   Controller calls now pass through to system XInput. No original XInput DLL
   is needed in the game folder. Keep your existing Steam Input configuration.
-  Version 0.2.0 prefers system xinput1_4.dll, with xinput1_3.dll and
+  Version 0.2.5 prefers system xinput1_4.dll, with xinput1_3.dll and
   xinput9_1_0.dll fallbacks. The limited 9.1.0 provider supports state, vibration
   and capabilities; missing battery/keystroke functions report not supported.
   The original Steam Controller was confirmed working on Windows with the
   matching passthrough in TELEMETRY-2.
 
-  This 0.2.0 package also includes the stable context wrapper that restored
+  This 0.2.5 package also includes the stable context wrapper that restored
   black-hole drawing in Icky's Windows test of CONTEXTPROXY-1. Diagnostic
   telemetry and the loader-test EXE are not included; ordinary logging remains.
 
   The log is normally %LOCALAPPDATA%\EDBF\edbf.log. Check for:
-      edbf dll loaded marker=EDBF-BUILD-0.2.0
-      XINPUT passthrough: provider=xinput1_4.dll functions=6/6 version=0.2.0
+      edbf dll loaded marker=EDBF-BUILD-0.2.5
+      XINPUT passthrough: provider=xinput1_4.dll functions=6/6 version=0.2.5
   Provider/count can differ with fallbacks. Send the full log if input fails.
 
   Compatibility with other mods is not tested. 
