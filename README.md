@@ -62,6 +62,7 @@ Compatibility with other mods is not tested. VR is confirmed not working for now
 
 A WORD OF CAUTION
 
+The mod looks for it's configuration ini file specifically in the game exe location. 
 This mod was developed and tested on Linux,  
 Windows Defender might quarantine the DLL as it is unsigned.
 
