@@ -1,9 +1,32 @@
-Elite Dangerous Blackhole Fix 0.2.5 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.3.0 by CMDR FEEDMEWEED
 ======================================================
 
-THIS RELEASE
-Disc cloud noise affects opacity only. The outer opacity now follows the
-brightness fade to soften dark rims over bright stars. Existing settings work.
+BLOOM AND CANOPY REFLECTIONS
+Bright parts of the accretion disc and flare cast a soft glow. To adjust it,
+set EDPROBE_DISC_BLOOM in edbf_disc.ini from 0 to 1 (default 0.19). Zero
+turns off EDBF bloom. Raise EDPROBE_DISC_BLOOM_THRESHOLD (default 0.75) to
+limit it to brighter highlights. These settings also apply when the mod adds
+ship lighting during its final composite.
+
+The flare now reflects from the glass in the external camera. Elite’s Bloom
+setting controls glow on canopy reflections and ship surfaces lit in the HDR
+scene.
+
+SHIP LIGHTING
+The bright side of the accretion disc lights the cockpit and external hull.
+Cockpit panels pick up the color of their paint. Each fitting’s material
+roughness, surface normals and reflectance shape its highlight. Contact shadows
+follow nearby geometry. If cockpit material data is incomplete, the lighting
+uses the existing depth-based cockpit shading.
+External-camera lighting follows the ship’s material normals for curved panels,
+paint detail and sharp seams. When the game renders without a recognized hull
+material buffer, lighting estimates the surface orientation from scene depth.
+The exterior light uses the hull’s diffuse and specular paint colors where
+available. Its reflection moves as you orbit the ship. Exterior strength defaults
+to 0.5. Adjust EDPROBE_DISC_LIGHT_EXTERIOR to change its brightness or lower
+EDPROBE_DISC_LIGHT_ROUGHNESS for a tighter reflection. Nearby geometry casts
+contact shadows with edges set by EDPROBE_DISC_LIGHT_SHADOW_SOFTNESS.
+Set EDPROBE_DISC_LIGHT=0 in edbf_disc.ini to turn surface lighting off.
 
 INSTALL GUIDE
 
