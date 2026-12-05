@@ -1,5 +1,7 @@
-Elite Dangerous Blackhole Fix 0.3.0 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.3.1 by CMDR FEEDMEWEED
 ======================================================
+
+0.3.1 adds per-body accretion discs and temperature-coloured stellar flares. [Installation](INSTALL.txt)
 
 BLOOM AND CANOPY REFLECTIONS
 Bright parts of the accretion disc and flare cast a soft glow. To adjust it,
@@ -32,7 +34,7 @@ INSTALL GUIDE
 
 1. Close the game and open its .exe location: ...\Elite Dangerous\Products\elite-dangerous-odyssey-64\
 2. Back up xinput9_1_0.dll if present. (e.g. rename it to xinput9_1_0.dll.bak)
-3. Copy modified xinput9_1_0.dll and, for a new installation, edbf_disc.ini.
+3. Copy xinput9_1_0.dll and the real_bodies folder beside the game executable. For a fresh install, also copy edbf_disc.ini.
    Keep your existing edbf_disc.ini when upgrading to preserve your settings.
 4. Start the game and visit any black hole, such as Maia B and enjoy the views.
 
@@ -57,7 +59,7 @@ Close the game and restore your backup DLL, or remove the mod DLL if no
 original DLL was present.
 
 COMPATIBILITY
-Not compatible with EDUP as for today. Confirmed working with EDHM and EDCAS.
+EDBF's black-hole shader works alongside EDUP 0.23.0 in flat mode on Proton. Confirmed working with EDHM and EDCAS.
 Compatibility with other mods is not tested. VR is confirmed not working for now.
 
 A WORD OF CAUTION
