@@ -1,4 +1,4 @@
-Elite Dangerous Blackhole Fix 0.3.1 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.3.3 by CMDR FEEDMEWEED
 
 Install
 1. Close Odyssey and open Elite Dangerous\Products\elite-dangerous-odyssey-64\
@@ -15,7 +15,16 @@ If you already use DLL overrides, add xinput9_1_0=n,b to the existing list,
 separated by a semicolon. Keep your other launch options.
 
 Compatibility
-EDBF's black-hole shader works alongside EDUP 0.23.0 in flat mode on Proton.
+For an ED-UP installation, keep its d3d11.dll beside EDBF's xinput9_1_0.dll.
+EDBF detects ED-UP automatically. Tested with ED-UP 0.23.0 and FSR3 in flat mode on Proton.
+
+Optional tuning app
+Copy the tuner folder beside EliteDangerous64.exe. With Python 3 and Tkinter
+installed, run this command from the game folder:
+    Windows   py -3 tuner/ed_knob_tuner.py
+    Linux     python3 tuner/ed_knob_tuner.py
+Shortcuts can point directly to the script. To edit an extracted copy instead,
+keep tuner, edbf_disc.ini and real_bodies together in that mod folder.
 
 Uninstall
 Close Odyssey, remove the mod DLL and restore your backup if you made one.

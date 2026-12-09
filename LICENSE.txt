@@ -1,10 +1,13 @@
 Elite Dangerous Blackhole Fix ("EDBF") - Licence
-Version 0.3.1 - build EDBF-BUILD-0.3.1
+Version 0.3.3 - build EDBF-BUILD-0.3.3
 Copyright (c) 2026 CMDR FEEDMEWEED. All rights reserved.
 
 This licence covers the mod distributed with this file: the proxy DLL, the
 shader source in source/, the bundled edbf_disc.ini and this documentation
 ("the Work"). It is a licence, not a sale. Read it before you install.
+
+The tuning app in tuner/ is separately licensed under the MIT License in
+tuner/LICENSE.txt.
 
 By installing, copying, running or redistributing the Work you accept these
 terms. If you do not accept them, do not use the Work.
