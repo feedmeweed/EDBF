@@ -1,4 +1,4 @@
-Elite Dangerous Blackhole Fix 0.3.4 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.3.5-cloudfix by CMDR FEEDMEWEED
 
 Install
 1. Close Odyssey and open Elite Dangerous\Products\elite-dangerous-odyssey-64\
@@ -17,6 +17,8 @@ separated by a semicolon. Keep your other launch options.
 Compatibility
 For an ED-UP installation, keep its d3d11.dll beside EDBF's xinput9_1_0.dll.
 EDBF detects ED-UP automatically. Tested with ED-UP 0.23.0 and FSR3 in flat mode on Proton.
+0.3.5-cloudfix is tested against game build 337337; ED-UP itself needs a
+build for that patch before its own VR/flat fixes return.
 
 Optional tuning app
 Copy the tuner folder beside EliteDangerous64.exe. With Python 3 and Tkinter

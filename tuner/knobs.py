@@ -131,6 +131,17 @@ KNOBS = [
       "Scales how much cloud structure shows through in disc opacity."),
     K("EDPROBE_DISC_SPIN_RATE", "f", LIVE, "Clouds", "Rotation (rad/s)", -8, 8, 0.35,
       "Animates the cloud pattern. Use megative to change directions"),
+    K("EDPROBE_DISC_SHELL_THICK_CLOUD", "f", LIVE, "Clouds", "Shell depth from clouds", 0, 1, 0.5,
+      "Multiplies the shell's half-thickness by the cloud field, so the gas slab runs deep "
+      "where the clouds are dense and is pinched in their gaps instead of cutting one flat "
+      "slab. 0 restores the analytic thickness and skips the noise."),
+    K("EDPROBE_DISC_BUMP", "f", LIVE, "Clouds", "Bump strength", 0, 4, 0.8,
+      "Fake relief on the shell surface: the cloud field is the height and the light comes "
+      "from the disc's centre. 0 leaves the shell smooth and costs one compare."),
+    K("EDPROBE_DISC_BUMP_LIGHT", "f", LIVE, "Clouds", "Bump light falloff", -4, 4, 1,
+      "Where the relief lives. 1 is rin/rp: the light comes from the centre, so the core "
+      "catches it most. 0 lights the whole disc evenly. Negative inverts it, strong rim and "
+      "weak core."),
 
     K("EDPROBE_DISC_MAXDIST", "log", LIVE, "Distance", "Visibility range (m)", 1e4, 1e20, 1e7,
       "The disc fades from 35% of this calibrated distance to zero at the limit. "
