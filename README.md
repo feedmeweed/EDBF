@@ -1,3 +1,6 @@
+ # Due to recent game update the mod is currently broken, fix is underway. 
+
+
 Elite Dangerous Blackhole Fix 0.3.1 by CMDR FEEDMEWEED
 ======================================================
 
