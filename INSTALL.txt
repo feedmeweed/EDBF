@@ -1,4 +1,4 @@
-Elite Dangerous Blackhole Fix 0.3.3 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.3.4 by CMDR FEEDMEWEED
 
 Install
 1. Close Odyssey and open Elite Dangerous\Products\elite-dangerous-odyssey-64\

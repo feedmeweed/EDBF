@@ -25,24 +25,44 @@ K = Knob
 # Defaults here match the DLL when an INI key is missing. The distributed
 # preset has its own artistic values, which are loaded directly from the INI.
 KNOBS = [
+    # Body comes first so the tuner opens on it. The three stellar controls only
+    # do anything while the Star switch (EDPROBE_DISC_PHOTOSPHERE) is on.
+    K("EDPROBE_DISC_MASS_MSUN", "log0", LIVE, "Body", "Central mass (M☉)", 0, 1e7, 0,
+      "Solar masses. Zero uses automatic mass selection."),
+    K("EDPROBE_DISC_MASS_T", "bool", LIVE, "Body", "Mass-based temperature", 0, 1, 1,
+      "Peak temperature using the central mass. A larger mass gives a cooler disc."),
+    K("EDPROBE_DISC_SCALE", "f", LIVE, "Body", "Distance scale", 0.25, 6, 2,
+      "Apparent distance. Bigger number = smaller object."),
+    K("EDPROBE_DISC_STAR_TEMP", "log0", LIVE, "Body", "Stellar temperature (K)", 0, 60000, 0,
+      "Blackbody colour of the star's surface and its halo. Zero keeps the white surface."),
+    K("EDPROBE_DISC_STAR_GLOW", "f", LIVE, "Body", "Stellar glow", 0, 8, 1,
+      "Brightness of the camera flare around the star, and of the star's own corona. It scales "
+      "the glow, the streak and the ghost, and the bloom they feed; the corona's width is a "
+      "fraction of the star's radius, so it grows with the disc. The stellar surface and the "
+      "light cast on the ship stay as they are."),
+    K("EDPROBE_DISC_STAR_CORONA_W", "f", LIVE, "Body", "Corona width (radii)", 0, 1.5, 0.12,
+      "Width of the star's own glow as a fraction of its radius, so it keeps its shape as you "
+      "approach. Zero removes the corona. The camera flare is a separate, screen-space effect."),
+    K("EDPROBE_DISC_STAR_SAT", "f", LIVE, "Body", "Stellar saturation", 0, 2, 1,
+      "Pushes or removes the stellar hue. One is the blackbody colour; it needs a stellar temperature."),
+
     K("EDPROBE_DISC_ENABLED", "bool", LIVE, "Disc", "Enable accretion disc", 0, 1, 1,
       "Enables the accretion/mass disc "),
-    K("EDPROBE_DISC_MASS_MSUN", "log0", LIVE, "Disc", "Central mass (M☉)", 0, 1e7, 0,
-      "Solar masses. Zero uses automatic mass selection."),
-    K("EDPROBE_DISC_MASS_T", "bool", LIVE, "Disc", "Mass-based temperature", 0, 1, 1,
-      "Peak temperature using the central mass. A larger mass gives a cooler disc."),
     K("EDPROBE_DISC_TILT", "f", LIVE, "Disc", "Axis tilt (°)", 0, 180, 75,
       "Tilts the disc axis. System variation can add up to eight degrees."),
     K("EDPROBE_DISC_AXIS_AZ", "f", LIVE, "Disc", "Axis azimuth (°)", 0, 360, 0,
       "Rotates the tilted axis around the vertical axis."),
+    K("EDPROBE_DISC_FACE_CAMERA", "bool", LIVE, "Disc", "Face camera", 0, 1, 0,
+      "Points the disc axis at the camera, so the disc stays a full circle at any angle "
+      "instead of foreshortening as you near its plane. The wobble still sweeps it, and the "
+      "jets and the flare follow the axis: a faced jet points at you, and a faced disc has "
+      "no edge-on flare."),
     K("EDPROBE_DISC_WOBBLE", "f", LIVE, "Disc", "Axis wobble (°)", 0, 45, 0,
       "Sweeps the axis around an ellipse. Zero holds the axis still."),
     K("EDPROBE_DISC_WOBBLE_RATE", "f", LIVE, "Disc", "Wobble rate (rad/s)", -4, 4, 0.15,
       "Speed of the axis sweep."),
     K("EDPROBE_DISC_WOBBLE_PHASE", "f", LIVE, "Disc", "Wobble phase (rad)", -7, 7, 0,
       "Where the sweep starts, in radians."),
-    K("EDPROBE_DISC_SCALE", "f", LIVE, "Disc", "Distance scale", 0.25, 6, 2,
-      "Apparent distance. Bigger number = smaller object."),
     K("EDPROBE_DISC_CORE", "f", LIVE, "Disc", "Inner radius scale", 0.05, 3, 1.25,
       "Inner disc radius."),
     K("EDPROBE_DISC_RIN", "f", LIVE, "Disc", "Inner radius (Rs)", 0.05, 8, 3,
@@ -81,7 +101,7 @@ KNOBS = [
     K("EDPROBE_DISC_TRAIL", "i", LIVE, "Thickness", "Trail resolution (frames)", 0, 10, 10,
       "Maximum frames blended across the trail."),
     K("EDPROBE_DISC_TRAIL_SECONDS", "f", LIVE, "Thickness", "Trail length (seconds)", 0, 1, 0.15,
-      "Time in s covered by the disc and jet exposure."),
+      "Time in s covered by the disc exposure. The jets have their own length under Jets."),
     K("EDPROBE_DISC_TRAIL_MIX", "f", LIVE, "Thickness", "Trail mix", 0, 1, 1,
       "Frame blending"),
     K("EDPROBE_DISC_TRAIL_DECAY", "f", LIVE, "Thickness", "Trail decay", 0, 1, 1,
@@ -90,9 +110,18 @@ KNOBS = [
       "Experimental checkerboard rendering"),
 
     K("EDPROBE_DISC_BLOOM", "f", LIVE, "Bloom", "Bloom strength", 0, 1, 0.19,
-      "Sets the glow around the disc."),
+      "Zero does not mean no halo: it leaves Elite's own bloom in charge, which blurs whatever the "
+      "mod drew and cannot be tuned from here. Above zero replaces that with this mod's bloom, "
+      "seeded from the object's light only, so the strength and threshold below take effect."),
     K("EDPROBE_DISC_BLOOM_THRESHOLD", "f", LIVE, "Bloom", "Brightness threshold", 0, 32, 0.75,
       "Threshold in linear luminance to limit the glow to the brightest highlights."),
+    K("EDPROBE_DISC_BLOOM_TEMP_ENABLED", "bool", LIVE, "Bloom", "Temperature colour", 0, 1, 0,
+      "Recolours the glow with a blackbody temperature. Off leaves it the colour of the light "
+      "that made it."),
+    K("EDPROBE_DISC_BLOOM_TEMP", "log", LIVE, "Bloom", "Glow temperature (K)", 1000, 60000, 6500,
+      "Tint of the glow when temperature colour is on. 6500 K is neutral: lower warms it "
+      "(3000 K amber), higher cools it (12000 K blue-white). The halo's luminance stays with "
+      "the strength and threshold."),
 
     K("EDPROBE_DISC_NEBULA_GAIN", "f", LIVE, "Clouds", "Cloud strength", 0, 1, 0.65,
       "Controls how strongly clouds thin the disc. Zero also skips cloud noise evaluation."),
@@ -156,9 +185,12 @@ KNOBS = [
     K("EDPROBE_DISC_FLARE_EDGE", "f", LIVE, "Flare occlusion", "Screen edge sharpness", 0.1, 32, 8,
       "Sets how quickly the visible flare fades at the screen edge. Larger values narrow the transition."),
     K("EDPROBE_DISC_FLARE_OVER", "f", LIVE, "Flare occlusion", "Ship blocking", 0, 1, 1,
-      "Sets how much nearby ship geometry blocks the flare at each pixel. One blocks fully."),
-    K("EDPROBE_DISC_FLARE_BLEED", "f", LIVE, "Flare occlusion", "Glow over geometry", 0, 1, 0,
-      "Lets the wider glow spread onto geometry. Zero gives a hard edge."),
+      "Sets how much nearby ship geometry blocks the streak and the ghost at each pixel. One "
+      "blocks fully. The glow lobes are not masked by this; Glow over geometry governs them."),
+    K("EDPROBE_DISC_FLARE_BLEED", "f", LIVE, "Flare occlusion", "Glow over geometry", 0, 1, 1,
+      "How much of the glow survives geometry behind it. One adds the whole glow over the hull "
+      "and the sky; zero cuts it pixel by pixel. Values between share one factor across all "
+      "three lobes, so raising it brightens the halo where geometry is behind."),
     K("EDPROBE_DISC_FLARE_OCCLUDE", "f", LIVE, "Flare occlusion", "Streak and ghost masking", 0, 1, 1,
       "Controls how strongly geometry masks streak and ghost pixels."),
     K("EDPROBE_DISC_SHIP_GATE", "bool", LIVE, "Flare occlusion", "Sample source area", 0, 1, 1,
@@ -212,13 +244,22 @@ KNOBS = [
       "How fast the axis swings. "),
     K("EDPROBE_JET_PRECESS_SPEED", "f", LIVE, "Jets", "Shell travel (radii/s)", 1, 400, 60,
       "How fast the shells leave."),
+    K("EDPROBE_JET_TRAIL", "i", LIVE, "Jets", "Jet trail samples", 0, 10, 4,
+      "Moments of cone motion summed into the exposure, including this one. 0 or 1 leaves the jets untrailed."),
+    K("EDPROBE_JET_TRAIL_SECONDS", "f", LIVE, "Jets", "Jet trail length (seconds)", 0, 1, 0.12,
+      "How far back the cone's own exposure reaches. Its own length, so it can outlast the disc's."),
+    K("EDPROBE_JET_TRAIL_DECAY", "f", LIVE, "Jets", "Jet trail decay", 0, 1, 1,
+      "Weight each older moment keeps: 1 is a flat average."),
+    K("EDPROBE_JET_TRAIL_MIX", "f", LIVE, "Jets", "Jet trail mix", 0, 1, 1,
+      "1 replaces the current cone with the exposure; 0 only adds light the cone no longer emits."),
 
-    K("EDPROBE_DISC_DEBUG", "i", LIVE, "Diagnostics", "Debug view", 0, 14, 0,
+    K("EDPROBE_DISC_DEBUG", "i", LIVE, "Diagnostics", "Debug view", 0, 15, 0,
       "Off restores the normal image.",
       choices=("Off", "Lens centre depth", "Lens centre visibility", "Lens crosshair",
                "Screen-edge fade", "Pixel depth", "Lens centre status", "Flare source coverage",
                "Flare source depth", "Flare source luminance", "Renderer path",
-               "Disc/horizon coverage", "Object emission", "Trail residue", "Checker decisions")),
+               "Disc/horizon coverage", "Object emission", "Trail residue", "Checker decisions",
+               "Trail coverage")),
     K("EDPROBE_DISC_STEPS", "i", LIVE, "Diagnostics", "Ray steps", 8, 512, 96,
       "Maximum integration steps per ray."),
     K("EDPROBE_SHADOW_INJECT", "bool", LIVE, "Diagnostics", "Early horizon mask", 0, 1, 0,

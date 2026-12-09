@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Elite Dangerous Blackhole Fix 0.3.5-cloudfix by CMDR FEEDMEWEED
 ==============================================================
 
@@ -5,6 +6,13 @@ Elite Dangerous Blackhole Fix 0.3.5-cloudfix by CMDR FEEDMEWEED
   constants and recompiled the shaders the mod used to name them by hash.
 
 - 0.3.4 packaged the current tuned INIs and the star/flare fixes.
+=======
+Elite Dangerous Blackhole Fix 0.3.4 by CMDR FEEDMEWEED
+======================================================
+
+0.3.4 packages the current tuned INIs and the star/flare fixes.
+
+>>>>>>> bcccecf (0.3.4 bugfixes, stars and tuned objects.)
 - 0.3.3 added the MIT-licensed Python tuner.
 - 0.3.2 restored ED-UP flat-mode AA.
 - 0.3.1 added per-body presets and temperature-coloured stellar flares.
@@ -14,13 +22,18 @@ INSTALL GUIDE
 
 1. Close the game and open its .exe location: ...\Elite Dangerous\Products\elite-dangerous-odyssey-64\
 2. Back up xinput9_1_0.dll if present. (e.g. rename it to xinput9_1_0.dll.bak)
+<<<<<<< HEAD
 3. Copy xinput9_1_0.dll and the real_bodies folder beside the game executable.
    For a fresh install, also copy edbf_disc.ini.
+=======
+3. Copy xinput9_1_0.dll and the real_bodies folder beside the game executable. For a fresh install, also copy edbf_disc.ini.
+>>>>>>> bcccecf (0.3.4 bugfixes, stars and tuned objects.)
    Keep your existing edbf_disc.ini when upgrading to preserve your settings.
 4. Start the game and visit any black hole, such as Maia B and enjoy the views.
 
 TUNER APP
 
+<<<<<<< HEAD
 Now you can easily tune bodies to your liking. Four bespoke presets
 are already installed. List of tuned bodies soon.
 
@@ -28,6 +41,13 @@ VOLUMETRIC DISC
 
 Discs can be thick now, with optional multiplier from cloud noise.
 Performance may vary.
+=======
+Now you can easily tune bodies to your liking. Four bespoke presets are already installed. List of tuned bodies soon.
+
+VOLUMETRIC DISC
+
+Discs can be thick now, performance may vary.
+>>>>>>> bcccecf (0.3.4 bugfixes, stars and tuned objects.)
 
 BLOOM AND CANOPY REFLECTIONS
 Bright parts of the accretion disc and flare cast a soft glow.
