@@ -1,7 +1,7 @@
 Elite Dangerous Blackhole Fix 0.3.7 by CMDR FEEDMEWEED
 ======================================================
 
-- Further improvements to the new clouds and their light and proper LOD with automatic switch
+- 0.3.7 Further improvements to the new clouds and their light and proper LOD with automatic switch
   plus close distance FOV LOD for those large discs.
 
 - 0.3.6 uses local journal scans and the bundled community survey to choose each
