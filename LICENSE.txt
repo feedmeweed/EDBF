@@ -1,5 +1,5 @@
 Elite Dangerous Blackhole Fix ("EDBF") - Licence
-Version 0.3.3 - build EDBF-BUILD-0.3.3
+Version 0.3.7 - build EDBF-BUILD-0.3.7
 Copyright (c) 2026 CMDR FEEDMEWEED. All rights reserved.
 
 This licence covers the mod distributed with this file: the proxy DLL, the

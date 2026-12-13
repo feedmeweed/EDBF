@@ -1,4 +1,4 @@
-Elite Dangerous Blackhole Fix 0.3.5-cloudfix by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.3.7 by CMDR FEEDMEWEED
 
 Install
 1. Close Odyssey and open Elite Dangerous\Products\elite-dangerous-odyssey-64\
@@ -6,10 +6,10 @@ Install
 2. Back up xinput9_1_0.dll if present, then copy the supplied DLL into that folder.
 3. Copy edbf_disc.ini and the real_bodies folder alongside the DLL. When upgrading,
    keep your tuned INIs and copy in any new body profiles.
-4. Launch Odyssey and visit a black hole, such as Maia B.
+4. Replace the tuner folder if you use it. Restart Odyssey to load 0.3.7.
 
 Proton
-To load the DLL, use this Steam launch option:
+Use this Steam launch option to load the DLL.
     WINEDLLOVERRIDES="xinput9_1_0=n,b" %command%
 If you already use DLL overrides, add xinput9_1_0=n,b to the existing list,
 separated by a semicolon. Keep your other launch options.
@@ -17,12 +17,11 @@ separated by a semicolon. Keep your other launch options.
 Compatibility
 For an ED-UP installation, keep its d3d11.dll beside EDBF's xinput9_1_0.dll.
 EDBF detects ED-UP automatically. Tested with ED-UP 0.23.0 and FSR3 in flat mode on Proton.
-0.3.5-cloudfix is tested against game build 337337; ED-UP itself needs a
-build for that patch before its own VR/flat fixes return.
+Use an ED-UP build that supports your installed version of Odyssey.
 
 Optional tuning app
 Copy the tuner folder beside EliteDangerous64.exe. With Python 3 and Tkinter
-installed, run this command from the game folder:
+installed, run the command for your platform from the game folder.
     Windows   py -3 tuner/ed_knob_tuner.py
     Linux     python3 tuner/ed_knob_tuner.py
 Shortcuts can point directly to the script. To edit an extracted copy instead,

@@ -6,7 +6,7 @@ from pathlib import Path, PureWindowsPath
 import re
 
 # CFG_MAX in src/edprobe.c. The base ini plus one body file share this budget.
-INI_KEY_LIMIT = 128
+INI_KEY_LIMIT = 256
 
 def _mod_directory():
     here = Path(__file__).resolve().parent

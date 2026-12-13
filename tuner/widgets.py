@@ -89,7 +89,8 @@ class Tooltip:
         box = ttk.Frame(tip, padding=(12, 9))
         box.pack()
         ttk.Label(box, text=title, style="TipTitle.TLabel").pack(anchor="w")
-        ttk.Label(box, text=description, wraplength=360, justify="left").pack(
+        text = description() if callable(description) else description
+        ttk.Label(box, text=text, wraplength=360, justify="left").pack(
             anchor="w", pady=(3, 0))
         if key:
             ttk.Label(box, text=key, style="Muted.TLabel").pack(anchor="w", pady=(5, 0))
@@ -251,7 +252,7 @@ class Row:
         self.reset.grid(row=0, column=3, sticky="e")
 
         for widget in (self.frame, name, *controls):
-            app.tooltip.bind(widget, knob.label, knob.hint, knob.key)
+            app.tooltip.bind(widget, knob.label, lambda: app.knob_help(knob), knob.key)
         default = fmt_value(knob.kind, knob.default)
         app.tooltip.bind(self.reset, knob.label,
                          f"Restore the body’s saved value."

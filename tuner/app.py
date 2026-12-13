@@ -20,6 +20,7 @@ from widgets import Tooltip, Row, BG, FIELD, BORDER, INK, MUTED, ACCENT
 
 
 STAR_KEY = "EDPROBE_DISC_PHOTOSPHERE"
+CONDITION_KEY = "EDPROBE_DISC_CONDITION_MODEL"
 
 
 class Tuner:
@@ -267,11 +268,7 @@ class Tuner:
             self.pages[self.active_group].pack_forget()
         group = self.active_group = selection[0]
         self.group_title.configure(text=group)
-        self.apply_info.configure(text={
-            LIVE: "Changes apply in flight within about a second.",
-            RELAUNCH: "Restart Elite to apply changes.",
-            ENVONLY: "Read-only startup variables from the tuner’s environment.",
-        }[self.sections[group]])
+        self._update_apply_info()
         self.pages[group].pack(fill="x")
         self.canvas.yview_moveto(0)
 
@@ -300,8 +297,14 @@ class Tuner:
             self._yview("scroll", 3, "units")
 
     # -- data
+    def _default_value(self, knob):
+        if (knob.key == "EDPROBE_DISC_EMISSION_GAIN" and self.values.get(CONDITION_KEY, 1) > 0.5
+                and self.values.get(STAR_KEY, 0) <= 0.5):
+            return 32
+        return knob.default
+
     def _sync_values(self, disk):
-        """Show what the game will use, without discarding edits waiting to save."""
+        """Show the selected preset and its inherited values, preserving pending edits."""
         for knob in KNOBS:
             if knob.key in self.pending or knob.key in self.deletes:
                 continue
@@ -309,7 +312,7 @@ class Tuner:
             inherited = raw is None
             if inherited:
                 raw = self.preset_values.get(knob.key)
-            value = parse_number(raw) if raw is not None else knob.default
+            value = parse_number(raw) if raw is not None else self._default_value(knob)
             if self.values.get(knob.key) != value:
                 row = self.rows.get(knob.key)
                 old = self.values.get(knob.key, knob.default)
@@ -331,10 +334,31 @@ class Tuner:
                 text=f"{present}/{len(KNOBS)} here, {len(KNOBS) - present} from preset")
         else:
             self.count_lbl.configure(text=f"{present}/{len(KNOBS)} in file")
+        self._update_apply_info()
 
     def _is_body(self):
         """True when the open file is one body's overlay, not the shared preset."""
         return bool(self.base_path) and Path(self.ini_path).resolve() != Path(self.base_path).resolve()
+
+    def _shared_conditions(self):
+        return (self.values.get(CONDITION_KEY, KNOBS_BY_KEY[CONDITION_KEY].default) > 0.5
+                and self.values.get(STAR_KEY, 0) <= 0.5 and not self._is_body())
+
+    def knob_help(self, knob):
+        if knob.section != LIVE or knob.key in (STAR_KEY, CONDITION_KEY) or not self._shared_conditions():
+            return knob.hint
+        note = knob.condition_hint or "Generated bodies use the preset value when this feature is active."
+        return f"{knob.hint}\n\n{note}"
+
+    def _update_apply_info(self):
+        section = self.sections[self.active_group]
+        if section == LIVE and self.active_group != "Performance" and self._shared_conditions():
+            text = "Generated discs choose their material. Hover or press F1 for details."
+        else:
+            text = {LIVE: "Preset edits reload in flight within about a second.",
+                    RELAUNCH: "Restart Elite to apply changes.",
+                    ENVONLY: "Read-only startup variables from the tuner’s environment."}[section]
+        self.apply_info.configure(text=text)
 
     def _refresh_preset(self):
         """Cache the layer underneath, so an absent key can show what will apply."""
@@ -449,6 +473,8 @@ class Tuner:
         self.values[key] = value
         if key == STAR_KEY:
             self.star_var.set(value > 0.5)
+        if key in (STAR_KEY, CONDITION_KEY):
+            self._update_apply_info()
         self.pending[key] = fmt_value(KNOBS_BY_KEY[key].kind, value)
         self._schedule()
 
@@ -526,9 +552,10 @@ class Tuner:
         knob = KNOBS_BY_KEY[key]
         if not self._is_body():
             row = self.rows.get(key)
+            value = self._default_value(knob)
             if row:
-                row.set_value(knob.default)
-            self.commit(key, knob.default)
+                row.set_value(value)
+            self.commit(key, value)
             return
         self._restore_body_keys((key,))
 
@@ -554,9 +581,10 @@ class Tuner:
             return
         for knob in KNOBS:
             row = self.rows.get(knob.key)
+            value = self._default_value(knob)
             if row:
-                row.set_value(knob.default)
-            self.commit(knob.key, knob.default)
+                row.set_value(value)
+            self.commit(knob.key, value)
 
     def close(self):
         focused = self.root.focus_get()
