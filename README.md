@@ -1,9 +1,11 @@
-Elite Dangerous Blackhole Fix 0.3.7 by CMDR FEEDMEWEED
-======================================================
+Elite Dangerous Blackhole Fix 0.3.814 by CMDR FEEDMEWEED
+========================================================
 
+- 0.3.814 is an unexpected/expected compatibility hotfix for Odyssey build 337764 with experimental new hull and canopy particle effects.
+
+- 0.3.8 adds stellar feeding streams and tails, faster disc rendering, steadier starlight and smoother transitions in supercruise.
 - 0.3.7 Further improvements to the new clouds and their light and proper LOD with automatic switch
-  plus close distance FOV LOD for those large discs.
-
+  plus close distance FOV LOD for large or closeup discs.
 - 0.3.6 uses local journal scans and the bundled community survey to choose each
   black hole’s nearest feeding body.Also improves on cloud rendering
 - 0.3.5-cloudfix follows Elite Dangerous build 337337, which moved the game's scene

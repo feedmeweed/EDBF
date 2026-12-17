@@ -1,12 +1,20 @@
-Elite Dangerous Blackhole Fix 0.3.7 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.3.814 by CMDR FEEDMEWEED
+Compatibility hotfix for Odyssey 2026.12.17.337764
+
+After an Odyssey update
+The updater may remove mod files, including backups in the game folder.
+Keep a copy of edbf_disc.ini and real_bodies outside the game folder.
+If the update removed your presets, restore them from that copy or use
+the supplied presets.
 
 Install
 1. Close Odyssey and open Elite Dangerous\Products\elite-dangerous-odyssey-64\
    (the folder containing EliteDangerous64.exe).
-2. Back up xinput9_1_0.dll if present, then copy the supplied DLL into that folder.
-3. Copy edbf_disc.ini and the real_bodies folder alongside the DLL. When upgrading,
-   keep your tuned INIs and copy in any new body profiles.
-4. Replace the tuner folder if you use it. Restart Odyssey to load 0.3.7.
+2. Back up xinput9_1_0.dll outside the game folder if present, then copy
+   the supplied DLL into the folder containing EliteDangerous64.exe.
+3. For a fresh install, copy edbf_disc.ini and real_bodies beside the DLL.
+   When upgrading, keep your tuned INIs and copy only missing files.
+4. Restart Odyssey to load 0.3.814.
 
 Proton
 Use this Steam launch option to load the DLL.
@@ -19,13 +27,12 @@ For an ED-UP installation, keep its d3d11.dll beside EDBF's xinput9_1_0.dll.
 EDBF detects ED-UP automatically. Tested with ED-UP 0.23.0 and FSR3 in flat mode on Proton.
 Use an ED-UP build that supports your installed version of Odyssey.
 
-Optional tuning app
-Copy the tuner folder beside EliteDangerous64.exe. With Python 3 and Tkinter
-installed, run the command for your platform from the game folder.
-    Windows   py -3 tuner/ed_knob_tuner.py
-    Linux     python3 tuner/ed_knob_tuner.py
-Shortcuts can point directly to the script. To edit an extracted copy instead,
-keep tuner, edbf_disc.ini and real_bodies together in that mod folder.
+Settings
+Edit edbf_disc.ini in a text editor. Matching files in real_bodies override
+individual shared settings. Save the file to apply your changes in game.
+This release ships without the tuner. The supplied preset includes bright
+impact flashes. Set EDPROBE_DISC_GLOW_FLASH_CHANCE=0 to keep trails without
+the flashes, or EDPROBE_DISC_GLOW=0 to disable impacts and their blue light.
 
 Uninstall
 Close Odyssey, remove the mod DLL and restore your backup if you made one.
