@@ -1,5 +1,5 @@
-Elite Dangerous Blackhole Fix 0.3.814 by CMDR FEEDMEWEED
-Compatibility hotfix for Odyssey 2026.12.17.337764
+Elite Dangerous Blackhole Fix 0.3.9 by CMDR FEEDMEWEED
+Touch of the Void for Odyssey 2026.12.17.337764
 
 After an Odyssey update
 The updater may remove mod files, including backups in the game folder.
@@ -14,7 +14,7 @@ Install
    the supplied DLL into the folder containing EliteDangerous64.exe.
 3. For a fresh install, copy edbf_disc.ini and real_bodies beside the DLL.
    When upgrading, keep your tuned INIs and copy only missing files.
-4. Restart Odyssey to load 0.3.814.
+4. Restart Odyssey to load 0.3.9.
 
 Proton
 Use this Steam launch option to load the DLL.
@@ -24,15 +24,17 @@ separated by a semicolon. Keep your other launch options.
 
 Compatibility
 For an ED-UP installation, keep its d3d11.dll beside EDBF's xinput9_1_0.dll.
-EDBF detects ED-UP automatically. Tested with ED-UP 0.23.0 and FSR3 in flat mode on Proton.
+EDBF detects ED-UP automatically. This build supports flat mode.
 Use an ED-UP build that supports your installed version of Odyssey.
 
 Settings
 Edit edbf_disc.ini in a text editor. Matching files in real_bodies override
 individual shared settings. Save the file to apply your changes in game.
 This release ships without the tuner. The supplied preset includes bright
-impact flashes. Set EDPROBE_DISC_GLOW_FLASH_CHANCE=0 to keep trails without
+impact flashes. Set EDPROBE_DISC_GLOW_FLASH_CHANCE=0 to keep particles without
 the flashes, or EDPROBE_DISC_GLOW=0 to disable impacts and their blue light.
+Set EDPROBE_DISC_GLOW_SHROUD=0 to disable the entry cloud and
+EDPROBE_DISC_RADIATION=0 to disable radiation hits.
 
 Uninstall
 Close Odyssey, remove the mod DLL and restore your backup if you made one.

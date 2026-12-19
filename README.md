@@ -1,8 +1,9 @@
-Elite Dangerous Blackhole Fix 0.3.814 by CMDR FEEDMEWEED
+Elite Dangerous Blackhole Fix 0.3.9 by CMDR FEEDMEWEED
 ========================================================
 
-- 0.3.814 is an unexpected/expected compatibility hotfix for Odyssey build 337764 with experimental new hull and canopy particle effects.
+- 0.3.9 adds interactions of objects with the ship and camera and ED-UP fixes.
 
+- 0.3.814 is an unexpected/expected compatibility hotfix for Odyssey build 337764 with experimental new hull and canopy particle effects.
 - 0.3.8 adds stellar feeding streams and tails, faster disc rendering, steadier starlight and smoother transitions in supercruise.
 - 0.3.7 Further improvements to the new clouds and their light and proper LOD with automatic switch
   plus close distance FOV LOD for large or closeup discs.
@@ -17,31 +18,15 @@ Elite Dangerous Blackhole Fix 0.3.814 by CMDR FEEDMEWEED
 - 0.3.1 added per-body presets and temperature-coloured stellar flares.
 - 0.3.0 added disc and flare bloom plus canopy reflection.
 
-Install guide
+## Install
 
-1. Close the game and open the Odyssey folder at ...\Elite Dangerous\Products\elite-dangerous-odyssey-64\
-2. Back up xinput9_1_0.dll if present. (e.g. rename it to xinput9_1_0.dll.bak)
-3. On a fresh install, copy the DLL, edbf_disc.ini, real_bodies and tuner beside
-   the game executable. When upgrading, replace the DLL and tuner. Back up
-   your INIs before copying the shared preset and body profiles. Keep your
-   own INIs wherever you prefer your edits.
-4. Start the game and visit a black hole such as Maia B.
+Close Odyssey and back up your existing DLL and presets. On a fresh install,
+copy `xinput9_1_0.dll`, `edbf_disc.ini` and `real_bodies` into the folder
+containing `EliteDangerous64.exe`. To upgrade, replace the DLL and add
+only missing presets. Edit the INIs to tune the effects in flight.
 
-Tuner app
-The tuner opens the shared preset and individual files in real_bodies.
-See INSTALL.txt for the launch commands.
-
-Tuning
-Live disc settings apply within about a second of moving a knob in the UI.
-
-Uinstall
-Close the game and restore your backup DLL, or remove the mod DLL if no
-original DLL was present.
-
-Compatibility
-
-EDBF supports flat mode on Proton. If you also use ED-UP, keep its d3d11.dll
-in the game folder. See [INSTALL.txt](INSTALL.txt) for the Proton launch
-option and tuner commands. VR is unsupported.
+See [INSTALL.txt](INSTALL.txt) for Proton launch options, ED-UP compatibility
+and removal instructions. This build supports flat mode and ships without
+the tuner.
 
 Happy exploration CMDRs o7
